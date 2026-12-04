@@ -5,29 +5,13 @@ from pages.base_page import BasePage
 
 class CheckoutPage(BasePage):
 
-    CHECKOUT_BUTTON = (
-        By.ID, "checkout"
-    )
-
-    FIRST_NAME = (
-        By.ID, "first-name"
-    )
-
-    LAST_NAME = (
-        By.ID, "last-name"
-    )
-
-    POSTAL_CODE = (
-        By.ID, "postal-code"
-    )
-
-    CONTINUE_BUTTON = (
-        By.ID, "continue"
-    )
-
-    FINISH_BUTTON = (
-        By.ID, "finish"
-    )
+    CHECKOUT_BUTTON = (By.ID, "checkout")
+    FIRST_NAME = (By.ID, "first-name")
+    LAST_NAME = (By.ID, "last-name")
+    POSTAL_CODE = (By.ID, "postal-code")
+    CONTINUE_BUTTON = (By.ID, "continue")
+    FINISH_BUTTON = (By.ID, "finish")
+    CONFIRMATION_MESSAGE = (By.CLASS_NAME, "complete-header")
 
     def start_checkout(self):
         self.click(self.CHECKOUT_BUTTON)
@@ -42,3 +26,6 @@ class CheckoutPage(BasePage):
 
     def finish_checkout(self):
         self.click(self.FINISH_BUTTON)
+
+    def get_confirmation_message(self):
+        return self.get_text(self.CONFIRMATION_MESSAGE)

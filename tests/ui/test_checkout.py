@@ -1,44 +1,62 @@
 
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 
 
 def test_complete_purchase(driver):
 
-    # Iniciar sesión
+    # 1. Iniciar sesión
     login_page = LoginPage(driver)
     login_page.open_login_page()
     login_page.login("standard_user", "secret_sauce")
 
-    # Agregar producto y abrir carrito
+    # 2. Agregar producto al carrito
     inventory_page = InventoryPage(driver)
     inventory_page.add_product_to_cart()
-    print(
-    "Contador del carrito:",
-    driver.find_element(
-        "class name",
+
+    # Esperar a que aparezca el contador del carrito
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located(
+            (By.CLASS_NAME, "shopping_cart_badge")
+        )
+    )
+
+    # Verificar que se haya agregado un producto
+    badge = driver.find_element(
+        By.CLASS_NAME,
         "shopping_cart_badge"
-    ).text
-)
+    )
+    assert badge.text == "1"
+
+    # 3. Abrir carrito
     inventory_page.open_cart()
-    print("URL actual:", driver.current_url)
 
-    print("Productos en el carrito:",
-      len(driver.find_elements("class name", "cart_item")))
+    # Esperar a que cargue la página del carrito
+    WebDriverWait(driver, 10).until(
+        EC.url_contains("cart.html")
+    )
 
-    print("Botones disponibles:",
-      [button.text for button in driver.find_elements("tag name", "button")])
-    print("URL actual:", driver.current_url)
-    print("Título:", driver.title)
-    driver.save_screenshot("screenshots/debug_cart.png")
+    # Esperar a que el producto aparezca en el carrito
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located(
+            (By.CLASS_NAME, "cart_item")
+        )
+    )
 
+    cart_page = CartPage(driver)
+    assert cart_page.get_cart_items_count() == 1
 
-    # Iniciar checkout
+    # 4. Iniciar checkout
     checkout_page = CheckoutPage(driver)
     checkout_page.start_checkout()
 
-    # Completar información del cliente
+    # 5. Completar información del cliente
     checkout_page.fill_customer_information(
         "Isis",
         "Tinti",
@@ -47,8 +65,11 @@ def test_complete_purchase(driver):
 
     checkout_page.continue_checkout()
 
-    # Finalizar compra
+    # 6. Finalizar compra
     checkout_page.finish_checkout()
 
-    # Validar confirmación
-    assert checkout_page.get_confirmation_message() == "Thank you for your order!"
+    # 7. Validar confirmación
+    assert (
+        checkout_page.get_confirmation_message()
+        == "Thank you for your order!"
+    )

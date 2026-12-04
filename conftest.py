@@ -1,9 +1,9 @@
 
 import pytest
 import os
-
 from datetime import datetime
 from selenium import webdriver
+from pytest_html import extras
 
 
 @pytest.fixture
@@ -39,3 +39,18 @@ def pytest_runtest_makereport(item, call):
             driver.save_screenshot(screenshot_path)
 
             print(f"\nScreenshot saved: {screenshot_path}")
+
+            if hasattr(report, "extras"):
+                report.extras.append(
+                    extras.image(
+                        screenshot_path,
+                        name="Screenshot"
+                    )
+                )
+            else:
+                report.extras = [
+                    extras.image(
+                        screenshot_path,
+                        name="Screenshot"
+                    )
+                ]
