@@ -15,19 +15,6 @@ with open(data_path, "r", encoding="utf-8") as file:
 
 def test_successful_login(driver):
 
-    login_page = LoginPage(driver)
-
-    login_page.open_login_page()
-
-    login_page.login(
-        "standard_user",
-        "secret_sauce"
-    )
-
-    assert driver.current_url.endswith("/inventory.html")
-
-def test_successful_login(driver):
-
     logger.info("Starting successful login test")
 
     login_page = LoginPage(driver)
@@ -46,7 +33,7 @@ def test_successful_login(driver):
     assert driver.current_url.endswith("/inventory.html")
 
     logger.info("Login successful")
-    
+
 @pytest.mark.parametrize("data", login_data)
 def test_login_negative_scenarios(driver, data):
 
