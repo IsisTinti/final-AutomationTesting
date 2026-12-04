@@ -1,4 +1,4 @@
-# Automation Testing Framework
+# Proyecto de Automation testing
 
 ## Descripción
 
@@ -111,4 +111,4 @@ python -m pytest --html=reports/report.html --self-contained-html
 
 ## Autor
 
-Proyecto desarrollado como entrega final de un curso de QA Automation.
+Proyecto desarrollado por Isis Tinti como entrega final de un curso de QA Automation. :)
