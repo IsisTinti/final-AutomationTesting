@@ -40,7 +40,7 @@ proyecto-final-automation-testing/
 1. Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/IsisTinti/final-AutomationTesting.git
 ```
 
 2. Ingresar a la carpeta:
