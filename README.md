@@ -46,7 +46,7 @@ git clone https://github.com/IsisTinti/final-AutomationTesting.git
 2. Ingresar a la carpeta:
 
 ```bash
-cd proyecto-final-automation-testing
+cd final-AutomationTesting
 ```
 
 3. Crear un entorno virtual:
